@@ -67,7 +67,7 @@ const PLATFORM = {
 const plat = (p) => PLATFORM[p] || PLATFORM.other;
 
 /* ───────── 상태 ───────── */
-const S = { artist: null, meta: null, schedule: [], songs: [], videos: [], news: [], sns: [], videosById: new Map(), songById: new Map(), songVideos: new Map() };
+const S = { artist: null, meta: null, schedule: [], cands: [], songs: [], videos: [], news: [], sns: [], videosById: new Map(), songById: new Map(), songVideos: new Map() };
 const app = $('#app');
 const isDemoId = (id) => String(id).startsWith('demo');
 
@@ -87,8 +87,8 @@ function darken(hex, f = 0.68) {
 }
 
 async function boot() {
-  const [artist, schedule, songs, videos, news, sns, meta] = await Promise.all(
-    ['artist', 'schedule', 'songs', 'videos', 'news', 'sns-posts', 'meta'].map(loadJSON)
+  const [artist, schedule, songs, videos, news, sns, meta, cands] = await Promise.all(
+    ['artist', 'schedule', 'songs', 'videos', 'news', 'sns-posts', 'meta', 'schedule-candidates'].map(loadJSON)
   );
   if (!artist) {
     app.innerHTML = '<p class="empty">설정 파일(data/artist.json)을 불러오지 못했어요.</p>';
@@ -101,6 +101,7 @@ async function boot() {
   S.videos = items(videos).sort((a, b) => new Date(b.published) - new Date(a.published));
   S.news = items(news).sort((a, b) => new Date(b.date) - new Date(a.date));
   S.sns = items(sns).sort((a, b) => new Date(b.date) - new Date(a.date));
+  S.cands = items(cands).sort((a, b) => a.date.localeCompare(b.date));
 
   S.songs.forEach((s) => S.songById.set(s.id, s));
   S.videos.forEach((v) => {
@@ -190,36 +191,29 @@ function nextCard(s) {
     <div class="nm">${s.time ? '🕖 ' + esc(s.time) + ' ' : ''}${s.place ? '📍 ' + esc(s.place) : ''}</div></div></a>`;
 }
 
-function viewHome() {
-  const next = upcoming()[0];
-  const latest = S.videos.slice(0, 8);
-  const feedAll = [
+// 영상·뉴스·SNS 를 시간순으로 섞은 소식 목록 (홈 '자세히' 와 '소식' 화면이 같이 씀)
+function feedItems() {
+  return [
     ...S.videos.map((v) => ({ kind: 'video', date: v.published, v })),
     ...S.news.map((n) => ({ kind: 'news', date: n.date, n })),
     ...S.sns.map((p) => ({ kind: 'sns', date: p.date, p })),
   ].filter((x) => x.date).sort((a, b) => new Date(b.date) - new Date(a.date));
-  const count = (k) => feedAll.filter((x) => x.kind === k).length;
+}
+const feedHTML = (all) => {
+  const count = (k) => all.filter((x) => x.kind === k).length;
+  return `<div id="feedchips">${chips([
+    { value: 'all', label: '전체', count: all.length },
+    { value: 'video', label: '영상', count: count('video') },
+    { value: 'news', label: '뉴스', count: count('news') },
+    { value: 'sns', label: 'SNS', count: count('sns') },
+  ], 'all')}</div><div id="feedlist"></div>`;
+};
+function bindFeed(all) {
   let filter = 'all';
   let shown = 15;
-
-  app.innerHTML = `${demoBanner()}
-    ${S.artist.tagline ? `<p class="tagline">${esc(S.artist.tagline)}</p>` : ''}
-    ${next ? nextCard(next) : '<div class="card muted">예정된 일정이 아직 없어요.</div>'}
-    <h2>🎬 새로 올라온 영상 <a class="more" href="#/songs">노래 모아보기 ›</a></h2>
-    ${latest.length ? `<div class="hscroll">${latest.map((v) => vcard(v)).join('')}</div>` : '<p class="empty">아직 모인 영상이 없어요.</p>'}
-    <h2>🔔 최신 소식</h2>
-    <div id="feedchips">${chips([
-      { value: 'all', label: '전체', count: feedAll.length },
-      { value: 'video', label: '영상', count: count('video') },
-      { value: 'news', label: '뉴스', count: count('news') },
-      { value: 'sns', label: 'SNS', count: count('sns') },
-    ], 'all')}</div>
-    <div id="feedlist"></div>
-    ${footer()}`;
-
   const list = $('#feedlist');
   const draw = () => {
-    const rows = feedAll.filter((x) => filter === 'all' || x.kind === filter);
+    const rows = all.filter((x) => filter === 'all' || x.kind === filter);
     list.innerHTML = rows.length
       ? rows.slice(0, shown).map(frow).join('') + (rows.length > shown ? '<button type="button" class="btn ghost more-btn" id="morefeed">더 보기</button>' : '')
       : '<p class="empty">아직 소식이 없어요.</p>';
@@ -227,6 +221,53 @@ function viewHome() {
   bindChips($('#feedchips'), (v) => { filter = v; shown = 15; draw(); });
   list.addEventListener('click', (e) => { if (e.target.id === 'morefeed') { shown += 15; draw(); } });
   draw();
+}
+
+function viewHome() { return mode === 'simple' ? viewHomeSimple() : viewHomeFull(); }
+
+function viewHomeFull() {
+  const next = upcoming()[0];
+  const latest = S.videos.slice(0, 8);
+  const all = feedItems();
+
+  app.innerHTML = `${demoBanner()}
+    ${S.artist.tagline ? `<p class="tagline">${esc(S.artist.tagline)}</p>` : ''}
+    ${next ? nextCard(next) : '<div class="card muted">예정된 일정이 아직 없어요.</div>'}
+    <h2>🎬 새로 올라온 영상 <a class="more" href="#/songs">노래 모아보기 ›</a></h2>
+    ${latest.length ? `<div class="hscroll">${latest.map((v) => vcard(v)).join('')}</div>` : '<p class="empty">아직 모인 영상이 없어요.</p>'}
+    <h2>🔔 최신 소식</h2>
+    ${feedHTML(all)}
+    ${footer()}`;
+  bindFeed(all);
+}
+
+// 어머니용 '간단히 보기': 다음 일정 · 큰 재생 버튼 · 새 영상 · 새 소식 몇 개만
+function viewHomeSimple() {
+  const next = upcoming()[0];
+  const cands = candGroups();
+  const songN = queueIds('songs').length;
+  const vids = S.videos.filter((v) => !isDemoId(v.id)).slice(0, 6);
+  const news = S.news.slice(0, 4);
+
+  app.innerHTML = `${demoBanner()}
+    ${next ? nextCard(next) : '<div class="card muted">예정된 일정이 아직 없어요.</div>'}
+    ${cands.length ? `<a class="card candlink" href="#/schedule">📰 기사에서 찾은 일정 ${cands.length}건 <span>확인하기 ›</span></a>` : ''}
+    <div class="bigbtns">
+      <button type="button" class="bigbtn" data-queue="songs"><span class="bi">🎵</span><span class="bt"><b>노래 이어 듣기</b><small>곡마다 대표 영상 ${songN}개를 차례로 틀어요</small></span></button>
+      <button type="button" class="bigbtn alt" data-queue="latest"><span class="bi">📺</span><span class="bt"><b>새 영상 이어 보기</b><small>최근 올라온 영상을 차례로 틀어요</small></span></button>
+    </div>
+    <h2>🎬 새로 올라온 영상</h2>
+    ${vids.length ? `<div class="hscroll">${vids.map((v) => vcard(v)).join('')}</div>` : '<p class="empty">아직 모인 영상이 없어요.</p>'}
+    <h2>📰 새 소식 <a class="more" href="#/news">전체 보기 ›</a></h2>
+    ${news.length ? news.map((n) => frow({ kind: 'news', n })).join('') : '<p class="empty">아직 소식이 없어요.</p>'}
+    <a class="btn ghost block" href="#/news" style="margin-top:.4rem">소식 더 보기</a>
+    ${footer()}`;
+}
+
+function viewNews() {
+  const all = feedItems();
+  app.innerHTML = `${demoBanner()}<h2>🔔 소식</h2>${feedHTML(all)}${footer()}`;
+  bindFeed(all);
 }
 
 /* ───────── 스케줄 ───────── */
@@ -248,6 +289,36 @@ function gcalUrl(s) {
     location: s.place || '', details: [s.note, s.link].filter(Boolean).join('\n'), ctz: 'Asia/Seoul',
   });
   return 'https://calendar.google.com/calendar/render?' + p;
+}
+
+// 뉴스 제목에서 자동으로 찾은 일정 후보. 이미 확정된 날짜는 빼고, 같은 기사의 연속 날짜(1월 9~10일)는 한 칸으로 묶는다
+function candGroups() {
+  const have = new Set(S.schedule.map((x) => x.date));
+  const m = new Map();
+  for (const c of S.cands) {
+    if (have.has(c.date) || c.date < todayStr()) continue;
+    const k = c.url || c.title;
+    const g = m.get(k);
+    if (!g) m.set(k, { ...c, end: c.date });
+    else if (c.date > g.end) g.end = c.date;
+  }
+  return [...m.values()];
+}
+
+function citem(c) {
+  const d = parseYMD(c.date);
+  const e = c.end !== c.date ? parseYMD(c.end) : null;
+  const range = e ? `${d.getDate()}~${e.getMonth() === d.getMonth() ? '' : e.getMonth() + 1 + '/'}${e.getDate()}` : String(d.getDate());
+  return `<article class="sitem cand">
+    <div class="sdate"><b${e ? ' class="rng"' : ''}>${range}</b><span>${d.getMonth() + 1}월${e ? '' : ' · ' + WD[d.getDay()]}</span></div>
+    <div class="sbody">
+      <span class="badge">${CAT_ICON[c.category] || '📌'} ${esc(c.category)} 후보</span>
+      <h3>${esc(c.title)}</h3>
+      <p class="smeta">${esc(c.source)}${c.count > 1 ? ` 외 기사 ${c.count}건` : ''}</p>
+      <div class="sact"><a class="btn sm ghost" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer">📰 기사 보기</a></div>
+    </div>
+    <span class="ddb">${dday(c.date)}</span>
+  </article>`;
 }
 
 function sitem(s, isPast) {
@@ -297,6 +368,11 @@ function viewSchedule() {
       html += sitem(s, false);
     }
     if (!up.length) html += '<p class="empty">예정된 일정이 없어요.</p>';
+    const cl = candGroups().filter((c) => cat === 'all' || c.category === cat);
+    if (cl.length) {
+      html += `<h2>📰 기사에서 찾은 일정 <span class="more" style="color:var(--sub)">확인 필요</span></h2>
+        <p class="muted small" style="margin:-.3rem 0 .7rem">뉴스 제목에서 자동으로 찾은 날짜예요. 틀릴 수 있으니 기사나 예매처에서 꼭 다시 확인해 주세요.</p>${cl.map(citem).join('')}`;
+    }
     if (past.length) {
       html += `<button type="button" class="btn ghost block" id="togglepast" style="margin:1rem 0">${showPast ? '지난 일정 접기' : `지난 일정 보기 (${past.length})`}</button>`;
       if (showPast) html += past.map((s) => sitem(s, true)).join('');
@@ -317,6 +393,7 @@ function viewSongs() {
 
   app.innerHTML = `${demoBanner()}
     <h2>🎵 노래 <span class="more">곡을 누르면 버전별로 모아 보여요</span></h2>
+    <button type="button" class="btn block" data-queue="songs" style="margin-bottom:.8rem">▶ 노래 이어 듣기 (곡마다 대표 영상 ${queueIds('songs').length}개)</button>
     <input id="q" class="search" type="search" placeholder="노래 제목 검색" autocomplete="off" aria-label="노래 제목 검색">
     <div id="songlist"></div>${footer()}`;
 
@@ -346,6 +423,7 @@ function viewSong(id) {
     <a class="back" href="#/songs">‹ 노래 목록</a>
     <h2>${isOther ? '📼 곡 미분류 영상' : '🎵 ' + esc(song.title)}</h2>
     ${!isOther && (song.release || song.note) ? `<p class="muted" style="margin:-.3rem 0 .8rem">${esc([song.release && fmtYMD(song.release), song.note].filter(Boolean).join(' · '))}</p>` : ''}
+    <button type="button" class="btn block" id="qbtn" data-queue="cur" style="margin-bottom:.6rem" hidden></button>
     <div id="typechips">${chips([{ value: 'all', label: '전체', count: vids.length }, ...present.map((t) => ({ value: t, label: `${TYPE[t].icon} ${TYPE[t].label}`, count: vids.filter((v) => (TYPE[v.type] ? v.type : 'other') === t).length }))], 'all')}</div>
     <div id="vers"></div>${footer()}`;
 
@@ -359,6 +437,7 @@ function viewSong(id) {
         return `<div class="sechead">${TYPE[t].icon} ${TYPE[t].label} <span class="muted" style="font-weight:400">${list.length}개</span></div>
           <div class="vgrid">${list.map((v) => vcard(v, { badge: false })).join('')}</div>`;
       }).join('');
+    setQueueBtn(present.filter((t) => type === 'all' || type === t).flatMap((t) => vids.filter((v) => (TYPE[v.type] ? v.type : 'other') === t).map((v) => v.id)), `${isOther ? '곡 미분류' : song.title} 이어 보기`);
   };
   bindChips($('#typechips'), (v) => { type = v; draw(); });
   draw();
@@ -376,6 +455,7 @@ function viewAppear() {
   app.innerHTML = `${demoBanner()}
     <h2>📺 방송·매체 출연</h2>
     <input id="q" class="search" type="search" placeholder="프로그램·제목 검색" autocomplete="off" aria-label="출연 검색">
+    <button type="button" class="btn block" id="qbtn" data-queue="cur" style="margin-bottom:.6rem" hidden></button>
     <div id="progchips">${chips([{ value: 'all', label: '전체', count: list.length }, ...order.map(([k, n]) => ({ value: k, label: k, count: n }))], 'all')}</div>
     <div id="alist"></div>${footer()}`;
 
@@ -384,6 +464,7 @@ function viewAppear() {
     const nq = q.trim().toLowerCase();
     const rows = list.filter((v) => (prog === 'all' || (v.program || '기타 출연') === prog) && (!nq || (v.title + (v.program || '')).toLowerCase().includes(nq)));
     box.innerHTML = rows.length ? `<div class="vgrid">${rows.map((v) => vcard(v)).join('')}</div>` : '<p class="empty">해당하는 출연 영상이 없어요.</p>';
+    setQueueBtn(rows.map((v) => v.id), prog === 'all' ? '출연 영상 이어 보기' : `${prog} 이어 보기`);
   };
   $('#q').addEventListener('input', (e) => { q = e.target.value; draw(); });
   bindChips($('#progchips'), (v) => { prog = v; draw(); });
@@ -410,6 +491,7 @@ function openPlayer(id) {
   const v = S.videosById.get(id);
   if (!v) return;
   if (isDemoId(id)) { toast('예시 영상이라 재생되지 않아요'); return; }
+  closePlayer();
   const p = $('#player');
   p.innerHTML = `
     <div class="pframe"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
@@ -425,10 +507,176 @@ function openPlayer(id) {
 function closePlayer() {
   const p = $('#player');
   if (p.hidden) return;
+  try { Q.yt?.destroy(); } catch { /* 이미 정리됨 */ }
+  Q.yt = null; Q.list = []; Q.orig = []; Q.playing = false;
+  keepAwake(false);
   p.hidden = true;
   p.innerHTML = '';
+  p.className = '';
   document.body.classList.remove('noscroll');
 }
+
+/* ───────── 이어 듣기 (연속 재생) ─────────
+   유튜브 공식 IFrame API 로 영상 한 편이 끝나면 다음 영상을 자동으로 불러온다.
+   재생이 막힌(퍼가기 금지) 영상은 건너뛰고, 재생 중에는 화면이 꺼지지 않게 요청한다. */
+const Q = { orig: [], list: [], i: 0, yt: null, shuffle: false, loop: true, title: '', fails: 0, playing: false, wake: null };
+let CUR_Q = null; // 지금 화면에서 '이어 보기'를 누르면 재생할 목록 { title, ids }
+
+const playable = (id) => S.videosById.has(id) && !isDemoId(id);
+
+// 곡마다 대표 영상 하나: 공식 채널 > MV > 음원 > 라이브 > 기타 > 직캠 순, 같은 조건이면 최신
+function queueIds(kind) {
+  if (kind === 'latest') return S.videos.filter((v) => playable(v.id)).slice(0, 30).map((v) => v.id);
+  const rank = { mv: 0, audio: 1, live: 2, other: 3, cover: 4, fancam: 5 };
+  const picks = [];
+  for (const song of S.songs) {
+    const vs = (S.songVideos.get(song.id) || []).filter((v) => playable(v.id));
+    if (!vs.length) continue;
+    vs.sort((a, b) => (b.official ? 1 : 0) - (a.official ? 1 : 0) || (rank[a.type] ?? 3) - (rank[b.type] ?? 3) || new Date(b.published) - new Date(a.published));
+    picks.push({ song, v: vs[0] });
+  }
+  picks.sort((a, b) => (b.song.release || '').localeCompare(a.song.release || '') || new Date(b.v.published) - new Date(a.v.published));
+  return picks.map((x) => x.v.id);
+}
+
+// 목록 화면이 다시 그려질 때마다 '이어 보기' 버튼 문구와 재생 목록을 맞춘다
+function setQueueBtn(ids, title) {
+  const ok = ids.filter(playable);
+  CUR_Q = ok.length ? { title, ids: ok } : null;
+  const b = $('#qbtn');
+  if (!b) return;
+  b.hidden = !ok.length;
+  b.textContent = `▶ ${title} (${Math.min(ok.length, 100)}개)`;
+}
+
+function startQueueKind(kind) {
+  if (kind === 'cur') { if (CUR_Q) startQueue(CUR_Q); return; }
+  startQueue(kind === 'latest'
+    ? { title: '새 영상 이어 보기', ids: queueIds('latest') }
+    : { title: '노래 이어 듣기', ids: queueIds('songs') });
+}
+
+let ytApi;
+function loadYT() {
+  if (window.YT?.Player) return Promise.resolve();
+  if (ytApi) return ytApi;
+  ytApi = new Promise((resolve, reject) => {
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { prev?.(); resolve(); };
+    const sc = document.createElement('script');
+    sc.src = 'https://www.youtube.com/iframe_api';
+    sc.onerror = () => { ytApi = null; reject(new Error('iframe_api')); };
+    document.head.appendChild(sc);
+  });
+  return ytApi;
+}
+
+function startQueue({ title, ids }) {
+  const list = ids.filter(playable).slice(0, 100);
+  if (!list.length) { toast('재생할 영상이 없어요'); return; }
+  closePlayer();
+  Object.assign(Q, { orig: list, list: [...list], i: 0, shuffle: false, loop: true, title, fails: 0, playing: false });
+  const p = $('#player');
+  p.className = 'queue';
+  p.innerHTML = `
+    <div class="pframe"><div id="ytbox"></div></div>
+    <div class="qhead"><div class="qtitle">${esc(title)}</div><div class="qnow" id="qnow"></div></div>
+    <div class="pbtns qbtns">
+      <button class="btn sm" type="button" data-q="prev">⏮ 이전</button>
+      <button class="btn sm" type="button" data-q="next">다음 ⏭</button>
+      <button class="btn sm ghost" type="button" data-q="shuffle" aria-pressed="false">🔀 섞기</button>
+      <button class="btn sm ghost" type="button" data-q="loop" aria-pressed="true">🔁 반복</button>
+      <button class="btn sm ghost" type="button" data-close>닫기</button>
+    </div>
+    <ol class="qlist" id="qlist"></ol>
+    <p class="qtip">영상이 끝나면 다음 영상이 이어져요. 재생이 안 시작되면 영상을 한 번 눌러 주세요. 폰 화면이 꺼지면 멈출 수 있어요.</p>`;
+  p.hidden = false;
+  document.body.classList.add('noscroll');
+  paintQueue(true);
+  loadYT().then(() => {
+    if (p.hidden || Q.yt) return;
+    Q.yt = new YT.Player('ytbox', {
+      host: 'https://www.youtube-nocookie.com', width: '100%', height: '100%', videoId: Q.list[Q.i],
+      playerVars: { autoplay: 1, playsinline: 1, rel: 0 },
+      events: { onReady: (e) => e.target.playVideo(), onStateChange: onQState, onError: onQError },
+    });
+  }).catch(() => { toast('유튜브를 불러오지 못했어요. 인터넷 연결을 확인해 주세요'); closePlayer(); });
+}
+
+function paintQueue(rebuild) {
+  const box = $('#qlist');
+  if (!box) return;
+  if (rebuild) {
+    box.innerHTML = Q.list.map((id, n) => {
+      const v = S.videosById.get(id);
+      return `<li><button type="button" class="qitem" data-qi="${n}"><span class="qn">${n + 1}</span><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(id)}/default.jpg"><span class="qt">${esc(v?.title || '')}</span></button></li>`;
+    }).join('');
+  }
+  $$('.qitem', box).forEach((b, n) => {
+    b.classList.toggle('on', n === Q.i);
+    if (n === Q.i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+  });
+  $('.qitem.on', box)?.scrollIntoView({ block: 'nearest' });
+  const now = $('#qnow');
+  if (now) now.textContent = `${Q.i + 1} / ${Q.list.length}`;
+}
+
+function qGo(i) {
+  if (!Q.list.length) return;
+  if (i >= Q.list.length) {
+    if (!Q.loop) { Q.playing = false; keepAwake(false); return; }
+    i = 0;
+  }
+  if (i < 0) i = Q.list.length - 1;
+  Q.i = i;
+  paintQueue();
+  Q.yt?.loadVideoById?.(Q.list[i]);
+}
+const qNext = () => qGo(Q.i + 1);
+const qPrev = () => qGo((Q.yt?.getCurrentTime?.() || 0) > 4 ? Q.i : Q.i - 1); // 4초 넘게 들었으면 처음부터 다시
+
+function qShuffle(on) {
+  const cur = Q.list[Q.i];
+  if (on) {
+    const rest = Q.orig.filter((id) => id !== cur);
+    for (let k = rest.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [rest[k], rest[j]] = [rest[j], rest[k]]; }
+    Q.list = [cur, ...rest]; Q.i = 0;
+  } else {
+    Q.list = [...Q.orig]; Q.i = Math.max(0, Q.list.indexOf(cur));
+  }
+  Q.shuffle = on;
+  paintQueue(true);
+}
+
+function qAction(act, btn) {
+  if (act === 'next') qNext();
+  else if (act === 'prev') qPrev();
+  else if (act === 'shuffle') { qShuffle(!Q.shuffle); btn.setAttribute('aria-pressed', String(Q.shuffle)); toast(Q.shuffle ? '순서를 섞었어요' : '원래 순서로 돌렸어요'); }
+  else if (act === 'loop') { Q.loop = !Q.loop; btn.setAttribute('aria-pressed', String(Q.loop)); toast(Q.loop ? '끝나면 처음부터 다시 틀어요' : '마지막 영상에서 멈춰요'); }
+}
+
+function onQState(e) {
+  if (e.data === 1) { Q.fails = 0; Q.playing = true; keepAwake(true); }   // 재생 중
+  else if (e.data === 2) { Q.playing = false; keepAwake(false); }          // 일시정지
+  else if (e.data === 0) { Q.fails = 0; qNext(); }                         // 끝남 → 다음 영상
+}
+function onQError() {
+  Q.fails += 1;
+  if (Q.fails >= Q.list.length) { toast('이어서 재생할 수 있는 영상이 없어요'); return; }
+  toast('재생이 막힌 영상이라 다음으로 넘어가요');
+  setTimeout(() => { if (Q.yt) qNext(); }, 1200);
+}
+
+// 재생 중 화면 꺼짐 방지 (지원하는 폰에서만)
+async function keepAwake(on) {
+  try {
+    if (on && !Q.wake && 'wakeLock' in navigator) {
+      Q.wake = await navigator.wakeLock.request('screen');
+      Q.wake.addEventListener('release', () => { Q.wake = null; });
+    } else if (!on && Q.wake) { const w = Q.wake; Q.wake = null; await w.release(); }
+  } catch { Q.wake = null; }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Q.playing) keepAwake(true); });
 
 async function share(title, url) {
   try {
@@ -441,8 +689,9 @@ async function share(title, url) {
 /* ───────── 라우터 / 전역 이벤트 ───────── */
 function route() {
   closePlayer();
+  CUR_Q = null;
   const [name, arg] = (location.hash || '#/home').slice(2).split('/');
-  const views = { home: viewHome, schedule: viewSchedule, songs: () => (arg ? viewSong(decodeURIComponent(arg)) : viewSongs()), appear: viewAppear, sns: viewSns };
+  const views = { home: viewHome, news: viewNews, schedule: viewSchedule, songs: () => (arg ? viewSong(decodeURIComponent(arg)) : viewSongs()), appear: viewAppear, sns: viewSns };
   const key = views[name] ? name : 'home';
   views[key]();
   $$('#tabs a').forEach((a) => a.classList.toggle('on', a.dataset.tab === key));
@@ -452,15 +701,40 @@ function route() {
 document.addEventListener('click', (e) => {
   const play = e.target.closest('[data-play]');
   if (play) { openPlayer(play.dataset.play); return; }
-  if (e.target.closest('[data-close]') || e.target.id === 'player') { closePlayer(); return; }
+  const qk = e.target.closest('[data-queue]');
+  if (qk) { startQueueKind(qk.dataset.queue); return; }
+  const qa = e.target.closest('[data-q]');
+  if (qa) { qAction(qa.dataset.q, qa); return; }
+  const qi = e.target.closest('[data-qi]');
+  if (qi) { qGo(Number(qi.dataset.qi)); return; }
+  // 이어 듣기 중에는 바깥을 잘못 눌러도 꺼지지 않게, '닫기' 버튼으로만 닫는다
+  if (e.target.closest('[data-close]') || (e.target.id === 'player' && !e.target.classList.contains('queue'))) { closePlayer(); return; }
   const sv = e.target.closest('[data-share-video]');
   if (sv) { const v = S.videosById.get(sv.dataset.shareVideo); share(v?.title || '영상', `https://www.youtube.com/watch?v=${sv.dataset.shareVideo}`); }
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePlayer(); });
 
+// 보기 방식: 간단히(어머니용, 기본) / 자세히
+const MODE_KEY = 'fanhub.mode';
+let mode = localStorage.getItem(MODE_KEY) === 'full' ? 'full' : 'simple';
+function applyMode() {
+  document.body.classList.toggle('simple', mode === 'simple');
+  $('#modebtn').textContent = mode === 'simple' ? '자세히' : '간단히';
+  $('#modebtn').setAttribute('aria-label', mode === 'simple' ? '자세히 보기로 바꾸기' : '간단히 보기로 바꾸기');
+}
+$('#modebtn').addEventListener('click', () => {
+  mode = mode === 'simple' ? 'full' : 'simple';
+  localStorage.setItem(MODE_KEY, mode);
+  applyMode();
+  toast(mode === 'simple' ? '간단히 보기' : '자세히 보기 (메뉴가 더 많아져요)');
+  if (S.artist) route();
+});
+applyMode();
+
 // 글자 크기 3단계
 const FS_KEY = 'fanhub.fs';
-let fs = Number(localStorage.getItem(FS_KEY)) || 0;
+// 처음 열었을 때는 "크게"(1단계)로 시작 — 어머니처럼 큰 글씨가 편한 분이 기본이라서
+let fs = localStorage.getItem(FS_KEY) === null ? 1 : Number(localStorage.getItem(FS_KEY)) || 0;
 function applyFs() {
   document.documentElement.classList.remove('fs1', 'fs2');
   if (fs) document.documentElement.classList.add('fs' + fs);

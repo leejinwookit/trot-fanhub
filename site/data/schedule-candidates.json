@@ -1,0 +1,36 @@
+{
+  "demo": false,
+  "updatedAt": "2026-12-18T08:26:47.117Z",
+  "items": [
+    {
+      "id": "c-2026-12-25",
+      "date": "2026-12-25",
+      "category": "콘서트",
+      "title": "박서진, 오는 12월 25일 전국투어 시작, 6개 도시 순회",
+      "source": "톱스타뉴스",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1uVVRHV2tyX0c1R2wxNE5NS1FoRUg5ZEJYQjk3MERVeFRNR1dKZWtDLXZKbGxIOFVSdUF2ektHZDE5Y1VEX0FNUXY1OWNaU054YWpURXBHNDZGQTNVODNjTlk1MElMQUs4bzZSTDEycFljZw?oc=5",
+      "newsDate": "2026-11-05T08:00:00.000Z",
+      "count": 2
+    },
+    {
+      "id": "c-2027-01-09",
+      "date": "2027-01-09",
+      "category": "콘서트",
+      "title": "박서진, 전주 콘서트 예매 시작…1월 9~10일 모악당 공연 확정",
+      "source": "톱스타뉴스",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5aRTY3eUhGdUhfLVBZdjJlUnRDXzRUb3E1ZTdaXzV3Y3RjVjdMWTRKUy1ZYk9ZOGRCRWVIelpkYnBRQU9Qd3VTX2owVmRKMjF6UzNfeWhuMDRsYkxDWGVsTWVtbGtQdk9YcEI1S0dNa0Q0UQ?oc=5",
+      "newsDate": "2026-11-13T08:00:00.000Z",
+      "count": 1
+    },
+    {
+      "id": "c-2027-01-10",
+      "date": "2027-01-10",
+      "category": "콘서트",
+      "title": "박서진, 전주 콘서트 예매 시작…1월 9~10일 모악당 공연 확정",
+      "source": "톱스타뉴스",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5aRTY3eUhGdUhfLVBZdjJlUnRDXzRUb3E1ZTdaXzV3Y3RjVjdMWTRKUy1ZYk9ZOGRCRWVIelpkYnBRQU9Qd3VTX2owVmRKMjF6UzNfeWhuMDRsYkxDWGVsTWVtbGtQdk9YcEI1S0dNa0Q0UQ?oc=5",
+      "newsDate": "2026-11-13T08:00:00.000Z",
+      "count": 1
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import { classifyType, detectProgram, looksLikeAppearance, matchSong, isAbout } 
 import { fetchChannelRSS, apiUploads, apiSearch, apiSearchInChannel } from './youtube.mjs';
 import { searchNews } from './naver.mjs';
 import { searchGoogleNews } from './gnews.mjs';
+import { extractCandidates } from './candidates.mjs';
 
 const { flags } = parseArgs(process.argv.slice(2));
 const artist = readJSON('artist');
@@ -229,6 +230,10 @@ if (gcfg.google !== false) {
 }
 const news = [...newsStore.values()].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, gcfg.keep || 500);
 writeJSON('news', { demo: false, updatedAt: now, items: news });
+// 뉴스 제목의 날짜·공연 낱말로 일정 후보를 만든다 (앱에서 "확인 필요" 후보로만 표시)
+const candidates = extractCandidates(news, new Date());
+writeJSON('schedule-candidates', { demo: false, updatedAt: now, items: candidates });
+console.log(`🗓️  기사에서 찾은 일정 후보 ${candidates.length}건`);
 
 /* ── 5) 메타 ── */
 writeJSON('meta', {

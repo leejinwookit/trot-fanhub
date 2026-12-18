@@ -6,6 +6,7 @@
 <title>박서진 팬 허브</title>
 <meta name="description" content="가수의 스케줄, 새 영상, 노래 버전, 방송 출연, SNS 소식을 한곳에서">
 <meta name="theme-color" content="#c2185b">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -15,6 +16,7 @@
 <header id="top">
   <a class="brand" href="#/home" aria-label="홈으로"><span class="brand-note">♪</span><span id="brandName">팬 허브</span></a>
   <div class="top-actions">
+    <button id="modebtn" type="button" aria-label="자세히 보기로 바꾸기">자세히</button>
     <button id="fsbtn" type="button" aria-label="글자 크기 바꾸기">가</button>
     <button id="sharebtn" type="button" aria-label="이 앱 공유하기">공유</button>
   </div>
@@ -26,8 +28,9 @@
   <a href="#/home" data-tab="home"><span class="ti">🏠</span><span>홈</span></a>
   <a href="#/schedule" data-tab="schedule"><span class="ti">📅</span><span>스케줄</span></a>
   <a href="#/songs" data-tab="songs"><span class="ti">🎵</span><span>노래</span></a>
-  <a href="#/appear" data-tab="appear"><span class="ti">📺</span><span>출연</span></a>
-  <a href="#/sns" data-tab="sns"><span class="ti">💬</span><span>SNS</span></a>
+  <a href="#/news" data-tab="news" data-simple><span class="ti">🔔</span><span>소식</span></a>
+  <a href="#/appear" data-tab="appear" data-full><span class="ti">📺</span><span>출연</span></a>
+  <a href="#/sns" data-tab="sns" data-full><span class="ti">💬</span><span>SNS</span></a>
 </nav>
 
 <div id="player" hidden></div>
