@@ -24,6 +24,9 @@ const htmlPath = path.join(SITE, 'index.html');
 let html = fs.readFileSync(htmlPath, 'utf8');
 html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${name} 팬 허브</title>`);
 html = html.replace(/(<meta name="theme-color" content=")[^"]*(")/, `$1${theme}$2`);
+html = html.replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${name} 팬 허브$2`);
+html = html.replace(/(<meta property="og:site_name" content=")[^"]*(")/, `$1${name} 팬 허브$2`);
+html = html.replace(/(<meta name="apple-mobile-web-app-title" content=")[^"]*(")/, `$1${name}$2`);
 fs.writeFileSync(htmlPath, html);
 
 // 아이콘

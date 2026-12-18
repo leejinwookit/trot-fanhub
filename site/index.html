@@ -7,6 +7,16 @@
 <meta name="description" content="가수의 스케줄, 새 영상, 노래 버전, 방송 출연, SNS 소식을 한곳에서">
 <meta name="theme-color" content="#c2185b">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="박서진">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="박서진 팬 허브">
+<meta property="og:title" content="박서진 팬 허브">
+<meta property="og:description" content="콘서트 일정 · 새 영상 · 노래 · 소식을 한곳에서. 눌러서 열어 보세요">
+<meta property="og:url" content="https://leejinwookit.github.io/trot-fanhub/">
+<meta property="og:image" content="https://leejinwookit.github.io/trot-fanhub/icons/icon-512.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -22,6 +32,8 @@
   </div>
 </header>
 
+<div id="installbar" hidden></div>
+
 <main id="app" tabindex="-1"><p class="empty">불러오는 중…</p></main>
 
 <nav id="tabs" aria-label="메뉴">
@@ -34,6 +46,7 @@
 </nav>
 
 <div id="player" hidden></div>
+<div id="kakaoguide" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script type="module" src="app.js"></script>

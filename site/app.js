@@ -131,7 +131,8 @@ const demoBanner = () =>
 
 const footer = () => {
   const up = S.meta?.updatedAt ? `마지막 업데이트 ${relTime(S.meta.updatedAt)}<br>` : '';
-  return `<p class="foot">${up}비공식 팬 서비스예요. 영상·기사·게시글은 원본 링크로 연결하며,<br>모든 콘텐츠의 저작권은 원작자에게 있어요.</p>`;
+  const ins = CAN_INSTALL_HINT ? '<button type="button" class="linklike" data-install>📲 홈 화면에 추가하는 방법</button><br>' : '';
+  return `<p class="foot">${up}${ins}비공식 팬 서비스예요. 영상·기사·게시글은 원본 링크로 연결하며,<br>모든 콘텐츠의 저작권은 원작자에게 있어요.</p>`;
 };
 
 const chips = (list, active) =>
@@ -678,9 +679,9 @@ async function keepAwake(on) {
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Q.playing) keepAwake(true); });
 
-async function share(title, url) {
+async function share(title, url, text) {
   try {
-    if (navigator.share) { await navigator.share({ title, url }); return; }
+    if (navigator.share) { await navigator.share(text ? { title, text, url } : { title, url }); return; }
     await navigator.clipboard.writeText(url);
     toast('주소를 복사했어요. 카톡에 붙여넣기 하세요');
   } catch { /* 사용자가 공유 창을 닫은 경우 */ }
@@ -701,6 +702,7 @@ function route() {
 document.addEventListener('click', (e) => {
   const play = e.target.closest('[data-play]');
   if (play) { openPlayer(play.dataset.play); return; }
+  if (e.target.closest('[data-install]')) { showInstallBar(true); return; }
   const qk = e.target.closest('[data-queue]');
   if (qk) { startQueueKind(qk.dataset.queue); return; }
   const qa = e.target.closest('[data-q]');
@@ -742,11 +744,97 @@ function applyFs() {
   $('#fsbtn').setAttribute('aria-label', `글자 크기 바꾸기 (현재 ${['보통', '크게', '아주 크게'][fs]})`);
 }
 $('#fsbtn').addEventListener('click', () => { fs = (fs + 1) % 3; localStorage.setItem(FS_KEY, fs); applyFs(); toast(['글자 크기: 보통', '글자 크기: 크게', '글자 크기: 아주 크게'][fs]); });
-$('#sharebtn').addEventListener('click', () => share(`${S.artist?.name || ''} 팬 허브`, location.href.split('#')[0]));
+$('#sharebtn').addEventListener('click', () => share(`${S.artist?.name || ''} 팬 허브`, location.href.split('#')[0], '링크를 누르면 일정·새 영상·노래·소식을 한곳에서 볼 수 있어요'));
 applyFs();
 
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
+/* ───────── 홈 화면에 추가 (카톡 링크 → 아이콘) ─────────
+   링크를 눌러서 아이콘이 저절로 생기게 할 수는 없어요(폰이 "추가할까요?"를 꼭 한 번 물어요).
+   그래서 눌러야 할 곳을 최대한 줄여 둡니다.
+   · 카카오톡 안에서 열렸으면: 앱 안 브라우저는 홈 화면 추가가 안 되니, 크롬/사파리로 자동 이동 + 큰 버튼
+   · 일반 브라우저: 안드로이드는 큰 "홈 화면에 추가" 버튼, 아이폰은 순서 안내
+   · 이미 아이콘으로 열었거나 PC 이면 아무것도 보여 주지 않음 */
+const UA = navigator.userAgent;
+const IS_KAKAO = /KAKAOTALK/i.test(UA);
+const IS_IOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const IS_ANDROID = /Android/i.test(UA);
+const IS_STANDALONE = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const CAN_INSTALL_HINT = !IS_STANDALONE && !IS_KAKAO && (IS_IOS || IS_ANDROID);
+const SNOOZE_KEY = 'fanhub.installSnooze';
+let deferredInstall = null;
+
+const externalUrl = () => 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href.split('#')[0]);
+
+function setupKakaoGuide() {
+  const g = $('#kakaoguide');
+  const browser = IS_IOS ? '사파리' : '크롬';
+  g.innerHTML = `<div class="kg-box">
+    <div class="kg-icon">📲</div>
+    <h2 style="display:block;text-align:center;margin:0">${browser} 브라우저로 열어 주세요</h2>
+    <p>카카오톡 안에서는 <b>홈 화면에 아이콘 만들기</b>가 안 돼요.<br>아래 버튼을 누르면 ${browser} 같은 브라우저로 다시 열려요.</p>
+    <a class="btn big" href="${esc(externalUrl())}">👉 브라우저로 열기</a>
+    <p class="small muted">버튼이 안 되면 화면 모서리의 메뉴(<b>⋮</b> 또는 나침반 모양)를 눌러<br><b>"다른 브라우저로 열기"</b> 또는 <b>"Safari로 열기"</b>를 고르세요.</p>
+    <button type="button" class="btn ghost" id="kgskip">그냥 여기서 볼게요</button>
+  </div>`;
+  g.hidden = false;
+  $('#kgskip').addEventListener('click', () => { g.hidden = true; });
+  // 링크를 누르자마자 브라우저로 넘어가게 한 번 자동으로 시도 (실패해도 위 버튼이 남아 있음)
+  if (!sessionStorage.getItem('fanhub.kakaoJump')) {
+    sessionStorage.setItem('fanhub.kakaoJump', '1');
+    setTimeout(() => { location.href = externalUrl(); }, 500);
+  }
+}
+
+function paintInstallBar() {
+  const bar = $('#installbar');
+  const steps = deferredInstall
+    ? '<button type="button" class="btn big" id="doinstall">📲 홈 화면에 추가</button><p class="small muted" style="margin:.5rem 0 0">누르면 "추가할까요?"가 나와요. <b>추가</b>를 눌러 주세요.</p>'
+    : IS_IOS
+      ? `<ol class="steps"><li><b>공유 버튼</b>(네모에서 화살표가 위로 나가는 모양)을 누르세요.<br><span class="small muted">사파리는 화면 아래, 다른 브라우저는 주소창 옆에 있어요.</span></li><li>목록에서 <b>"홈 화면에 추가"</b>를 고르세요.</li><li>오른쪽 위 <b>추가</b>를 누르면 끝!</li></ol>`
+      : '<ol class="steps"><li>화면 오른쪽 위 <b>⋮</b> 메뉴를 누르세요.</li><li><b>"홈 화면에 추가"</b> 또는 <b>"앱 설치"</b>를 고르세요.</li><li><b>추가</b>를 누르면 끝!</li></ol>';
+  bar.innerHTML = `<div class="ib-head"><b>📲 앱처럼 쓰세요</b><span>홈 화면에 아이콘이 생겨요. 다음부터는 아이콘만 누르면 돼요.</span></div>${steps}<button type="button" class="linklike" id="ibsnooze">나중에 할게요</button>`;
+  bar.hidden = false;
+}
+
+function showInstallBar(force) {
+  if (!CAN_INSTALL_HINT) return;
+  if (!force && Date.now() < Number(localStorage.getItem(SNOOZE_KEY) || 0)) return;
+  paintInstallBar();
+  if (force) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setupInstall() {
+  if (IS_KAKAO && !IS_STANDALONE) { setupKakaoGuide(); return; }
+  if (!CAN_INSTALL_HINT) return;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+    if (!$('#installbar').hidden || Date.now() >= Number(localStorage.getItem(SNOOZE_KEY) || 0)) paintInstallBar();
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredInstall = null;
+    $('#installbar').hidden = true;
+    localStorage.setItem(SNOOZE_KEY, String(Date.now() + 365 * 864e5));
+    toast('설치됐어요! 홈 화면의 아이콘을 눌러 보세요');
+  });
+  $('#installbar').addEventListener('click', async (e) => {
+    if (e.target.id === 'ibsnooze') {
+      localStorage.setItem(SNOOZE_KEY, String(Date.now() + 3 * 864e5));
+      $('#installbar').hidden = true;
+    } else if (e.target.id === 'doinstall' && deferredInstall) {
+      const ev = deferredInstall;
+      deferredInstall = null;
+      ev.prompt();
+      const r = await ev.userChoice.catch(() => null);
+      if (r?.outcome === 'accepted') $('#installbar').hidden = true; else paintInstallBar();
+    }
+  });
+  // 안드로이드는 설치 버튼 신호가 조금 늦게 올 수 있어서 잠깐 기다렸다가 안내를 띄운다
+  setTimeout(() => { if ($('#installbar').hidden) showInstallBar(false); }, IS_ANDROID ? 1800 : 400);
+}
+
+setupInstall();
 boot();

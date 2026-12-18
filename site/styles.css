@@ -204,3 +204,18 @@ body:not(.simple) #tabs [data-simple] { display: none; }
 #player.queue { background: rgba(14, 8, 11, .97); }
 body.simple #sharebtn { display: none; }
 .brand { font-size: 1.05rem; }
+
+/* 홈 화면에 추가 안내 */
+#installbar { margin: .8rem 1rem 0; padding: .9rem 1rem; background: #fff; border: 2px solid var(--theme); border-radius: var(--r); box-shadow: 0 2px 8px rgba(120,20,60,.15); }
+#installbar[hidden], #kakaoguide[hidden] { display: none; }
+.ib-head { display: flex; flex-direction: column; margin-bottom: .6rem; }
+.ib-head b { font-size: 1.1rem; }
+.ib-head span { font-size: .85rem; color: var(--sub); }
+.steps { margin: .2rem 0 .5rem; padding-left: 1.4rem; }
+.steps li { margin: .45rem 0; }
+.btn.big { min-height: 3.4rem; font-size: 1.1rem; width: 100%; }
+.linklike { background: none; border: 0; color: var(--sub); text-decoration: underline; padding: .4rem 0; font-size: .85rem; }
+#kakaoguide { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 1.2rem; overflow: auto; background: var(--bg); }
+.kg-box { width: min(100%, 420px); text-align: center; display: flex; flex-direction: column; gap: .8rem; align-items: stretch; }
+.kg-box p { margin: 0; }
+.kg-icon { font-size: 3rem; line-height: 1; }
