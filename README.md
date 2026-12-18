@@ -53,16 +53,15 @@ npm run add -- sns https://www.instagram.com/p/XXXX/ --date 2026-12-17
   - 안드로이드 크롬: 메뉴(⋮) → "홈 화면에 추가" / "앱 설치"
   - 아이폰 사파리: 공유 버튼 → "홈 화면에 추가"
 - 저장소: https://github.com/leejinwookit/trot-fanhub (공개)
-- 지금은 `gh-pages` 브랜치로 배포 중이에요. 내용을 고친 뒤 폰에 반영하려면:
+- 3시간마다 GitHub Actions 가 새 영상을 수집해 사이트를 갱신해요 (`.github/workflows/update.yml`).
+- 내가 직접 고친 내용(스케줄 등)을 폰에 반영하려면:
 
 ```powershell
-npm run deploy -- "일정 추가"   # 커밋 → main 푸시 → site/ 를 gh-pages 로 갱신 (1~2분 뒤 반영)
+npm run deploy -- "일정 추가"   # 커밋 → 받아서 합치기 → 푸시 (1~2분 뒤 반영)
 ```
 
-- 자동 수집(3시간마다)은 `.github/workflows/update.yml` 이 준비돼 있지만, GitHub 로그인 토큰에
-  `workflow` 권한이 없어 아직 올리지 못했어요. `gh auth refresh -h github.com -s workflow` 로 권한을 받은 뒤
-  워크플로를 올리고 Pages 소스를 "GitHub Actions" 로 바꾸면 `deploy` 는 더 이상 필요 없어요.
-  키는 채팅이 아니라 `gh secret set YOUTUBE_API_KEY` 로 직접 입력하세요.
+- 유튜브 키는 채팅이 아니라 `gh secret set YOUTUBE_API_KEY -R leejinwookit/trot-fanhub` 로 직접 입력하세요.
+  (키가 없어도 돌지만 채널당 최신 15개만 확인해요.)
 
 ## 자동 수집 + 배포 (GitHub Pages)
 
