@@ -5,7 +5,7 @@ name: update-and-deploy
 #       (선택) Settings → Secrets: YOUTUBE_API_KEY, NAVER_CLIENT_ID, NAVER_CLIENT_SECRET
 on:
   schedule:
-    - cron: '17 */3 * * *'
+    - cron: '41 */3 * * *'
   workflow_dispatch:
   push:
     branches: [main]
