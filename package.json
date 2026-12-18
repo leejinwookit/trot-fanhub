@@ -1,0 +1,20 @@
+{
+  "name": "trot-fanhub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "트로트 가수 팬을 위한 올인원 PWA — 스케줄·영상·노래 버전·출연·SNS를 한곳에",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "collect": "node collector/collect.mjs",
+    "backfill": "node collector/collect.mjs --backfill",
+    "add": "node collector/add.mjs",
+    "config": "node tools/apply-config.mjs",
+    "clear-demo": "node tools/clear-demo.mjs",
+    "backfill:deep": "node collector/collect.mjs --backfill --deep",
+    "deploy": "node tools/deploy.mjs"
+  }
+}

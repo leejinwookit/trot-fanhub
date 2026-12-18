@@ -1,0 +1,238 @@
+{
+  "demo": false,
+  "name": "박서진",
+  "tagline": "장구의 신 박서진의 모든 것, 이 앱 하나로",
+  "themeColor": "#c2185b",
+  "aliases": [
+    "장구의 신",
+    "Park Seo-jin"
+  ],
+  "youtube": {
+    "channels": [
+      {
+        "id": "UCInYIznyqojL4rJc83pSJQA",
+        "label": "박서진 공식 유튜브",
+        "official": true
+      },
+      {
+        "id": "UCeLPm9yH_a_QH8n6445G-Ow",
+        "label": "KBS Kpop (불후의 명곡 등)",
+        "official": false,
+        "queries": [
+          "박서진",
+          "박서진 불후의 명곡"
+        ]
+      },
+      {
+        "id": "UCR5cyf8hncN_AaQPfmvmlgA",
+        "label": "KBS 레전드 케이팝 (불후의 명곡 등)",
+        "official": false,
+        "queries": [
+          "박서진",
+          "박서진 불후의 명곡"
+        ],
+        "windows": [
+          {
+            "after": "2018-01-01",
+            "before": "2023-12-31",
+            "q": "박서진 불후의 명곡"
+          },
+          {
+            "after": "2024-01-01",
+            "before": "2025-08-31",
+            "q": "박서진 불후의 명곡"
+          }
+        ]
+      },
+      {
+        "id": "UC3m0s5XAQydCtbLHc8j1Uog",
+        "label": "KBS 한국방송",
+        "official": false,
+        "queries": [
+          "박서진",
+          "박서진 불후의 명곡"
+        ],
+        "windows": [
+          {
+            "after": "2022-01-01",
+            "before": "2025-12-31",
+            "q": "박서진 불후의 명곡"
+          }
+        ]
+      },
+      {
+        "id": "UCsxbX6QnOLal_qzzMK9AR9g",
+        "label": "MBN MUSIC (현역가왕 등)",
+        "official": false,
+        "queries": [
+          "박서진",
+          "박서진 현역가왕"
+        ],
+        "windows": [
+          {
+            "after": "2023-01-01",
+            "before": "2024-06-30"
+          },
+          {
+            "after": "2024-07-01",
+            "before": "2025-03-31"
+          },
+          {
+            "after": "2025-04-01",
+            "before": "2025-11-30"
+          }
+        ]
+      },
+      {
+        "id": "UCYyLIlOJyqkAFKlVjzX5img",
+        "label": "MBN Entertainment (현역가왕 등)",
+        "official": false,
+        "queries": [
+          "박서진",
+          "박서진 현역가왕"
+        ],
+        "windows": [
+          {
+            "after": "2023-01-01",
+            "before": "2024-06-30"
+          },
+          {
+            "after": "2024-07-01",
+            "before": "2025-03-31"
+          },
+          {
+            "after": "2025-04-01",
+            "before": "2025-11-30"
+          }
+        ]
+      },
+      {
+        "id": "UCrnEfgTKtQa945F-QwtgDXw",
+        "label": "트롯가왕 (크레아 스튜디오, 현역가왕 무대)",
+        "official": false,
+        "queries": [
+          "박서진"
+        ],
+        "windows": [
+          {
+            "after": "2023-01-01",
+            "before": "2024-06-30"
+          },
+          {
+            "after": "2024-07-01",
+            "before": "2025-03-31"
+          },
+          {
+            "after": "2025-04-01",
+            "before": "2026-12-31"
+          }
+        ]
+      }
+    ],
+    "searchQueries": [
+      "박서진 직캠",
+      "박서진 무대"
+    ],
+    "external": {
+      "_설명": "공식 채널이 아닌 영상(검색·방송사 채널)은 allowTypes 에 속하거나, 채널 이름이 allowChannelPrefixes 로 시작할 때만 남깁니다. blockChannels 는 항상 제외.",
+      "allowTypes": [
+        "fancam"
+      ],
+      "allowChannelPrefixes": [
+        "KBS",
+        "MBC",
+        "SBS",
+        "MBN",
+        "TV조선",
+        "TV CHOSUN",
+        "JTBC",
+        "tvN",
+        "채널A",
+        "TVING",
+        "티빙",
+        "Mnet",
+        "EBS",
+        "크레아 스튜디오",
+        "트롯가왕"
+      ],
+      "blockChannels": [],
+      "requireNameFor": [
+        "가왕쇼",
+        "현역가왕",
+        "한일톱텐쇼",
+        "한일가왕전"
+      ],
+      "_설명2": "requireNameFor: 여러 출연자가 나오는 프로그램은 제목에 가수 이름이 있을 때만 남김 (그 외 출연작은 이름이 없어도 유지)"
+    },
+    "channelSearchPages": 3
+  },
+  "naver": {
+    "queries": [
+      "박서진",
+      "트로트 박서진"
+    ]
+  },
+  "programs": [
+    "가왕쇼",
+    "불후의 명곡",
+    "전국노래자랑",
+    "가요무대",
+    "아침마당",
+    "미스터트롯",
+    "미스트롯",
+    "현역가왕",
+    "사랑의 콜센타",
+    "트롯 전국체전",
+    "복면가왕",
+    "라디오스타",
+    "놀면 뭐하니",
+    "유 퀴즈",
+    "뮤직뱅크",
+    "인기가요",
+    "엠카운트다운",
+    "음악중심",
+    "쇼! 음악중심",
+    "나 혼자 산다",
+    "전지적 참견 시점",
+    "편스토랑",
+    "슈퍼맨이 돌아왔다",
+    "살림하는 남자들",
+    "동치미",
+    "트롯파이터",
+    "열린음악회",
+    "한일톱텐쇼",
+    "웰컴투 찐이네",
+    "박서진의 희망꽃이핍니다",
+    "한일가왕전"
+  ],
+  "sns": [
+    {
+      "platform": "instagram",
+      "label": "인스타그램",
+      "url": "https://www.instagram.com/parkseojin_official/"
+    },
+    {
+      "platform": "youtube",
+      "label": "공식 유튜브",
+      "url": "https://www.youtube.com/@parkseojin_official"
+    },
+    {
+      "platform": "fancafe",
+      "label": "공식 팬카페",
+      "url": ""
+    }
+  ],
+  "links": {
+    "reportForm": "",
+    "openChat": ""
+  },
+  "programAliases": {
+    "살림하는 남자들": [
+      "살림남"
+    ],
+    "열린음악회": [
+      "열린 음악회",
+      "Open Concert"
+    ]
+  }
+}
