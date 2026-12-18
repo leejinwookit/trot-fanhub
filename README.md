@@ -61,7 +61,7 @@ npm run deploy -- "일정 추가"   # 커밋 → 받아서 합치기 → 푸시 
 ```
 
 - 유튜브 키는 채팅이 아니라 `gh secret set YOUTUBE_API_KEY -R leejinwookit/trot-fanhub` 로 직접 입력하세요.
-  (키가 없어도 돌지만 채널당 최신 15개만 확인해요.)
+  (키가 있으면 채널마다 최신 업로드 100개를 API 로 확인하고, 키가 없거나 API 가 실패하면 RSS 최신 15개로 대신해요.)
 
 ## 자동 수집 + 배포 (GitHub Pages)
 
