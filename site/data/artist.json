@@ -234,5 +234,15 @@
       "열린 음악회",
       "Open Concert"
     ]
+  },
+  "news": {
+    "google": true,
+    "queries": [
+      "박서진"
+    ],
+    "days": 7,
+    "backfillMonths": 12,
+    "keep": 500,
+    "_설명": "구글 뉴스 RSS(키 불필요). days=평소 조회 기간, backfillMonths=--backfill 때 거슬러 올라갈 개월 수, keep=보관 건수"
   }
 }

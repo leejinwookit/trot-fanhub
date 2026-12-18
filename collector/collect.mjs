@@ -6,6 +6,7 @@ import { readJSON, writeJSON, items, parseArgs, getSecret, norm } from './lib.mj
 import { classifyType, detectProgram, looksLikeAppearance, matchSong, isAbout } from './classify.mjs';
 import { fetchChannelRSS, apiUploads, apiSearch, apiSearchInChannel } from './youtube.mjs';
 import { searchNews } from './naver.mjs';
+import { searchGoogleNews } from './gnews.mjs';
 
 const { flags } = parseArgs(process.argv.slice(2));
 const artist = readJSON('artist');
@@ -56,7 +57,7 @@ function ingest(list, { official, source }) {
 
 /* ── 2) YouTube ── */
 for (const ch of artist.youtube?.channels || []) {
-  if (!ch.id) continue;
+  if (!ch.id || flags['news-only']) continue;
   const label = ch.label || ch.id;
   const deep = Boolean(flags.deep); // --deep: 기간 구간 검색만 (이미 한 검색을 되풀이하지 않아 할당량 절약)
   if (deep && (ch.official || !(ch.windows || []).length)) continue;
@@ -95,7 +96,7 @@ for (const ch of artist.youtube?.channels || []) {
     }
   }
 }
-if (YT_KEY && !flags.deep) {
+if (YT_KEY && !flags.deep && !flags['news-only']) {
   for (const q of artist.youtube?.searchQueries || []) {
     try {
       const list = await apiSearch(q, YT_KEY);
@@ -103,7 +104,7 @@ if (YT_KEY && !flags.deep) {
       console.log(`🔎 검색 "${q}": ${list.length}개 확인, 새로 ${added}개`);
     } catch (e) { warn(`검색 "${q}": ${e.message}`); }
   }
-} else if (!YT_KEY && (artist.youtube?.searchQueries || []).length) {
+} else if (!YT_KEY && !flags['news-only'] && (artist.youtube?.searchQueries || []).length) {
   console.log('ℹ️  searchQueries 는 YOUTUBE_API_KEY 가 있어야 동작해요 (건너뜀).');
 }
 
@@ -193,7 +194,40 @@ if (N_ID && N_SECRET) {
 } else {
   console.log('ℹ️  NAVER_CLIENT_ID/SECRET 이 없어 뉴스 수집은 건너뜀 (기존 뉴스는 유지).');
 }
-const news = [...newsStore.values()].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 300);
+/* 구글 뉴스 RSS: 키 없이 되는 기본 출처. 평소엔 최근 며칠, --backfill 이면 최근 몇 달을 한 달씩 나눠 가져온다 */
+const gcfg = artist.news || {};
+if (gcfg.google !== false) {
+  const titleKey = (t) => norm(t);
+  const seenTitle = new Set([...newsStore.values()].map((n) => titleKey(n.title)));
+  const ranges = [];
+  if (flags.backfill) {
+    const months = gcfg.backfillMonths || 12;
+    const d = new Date();
+    for (let i = 0; i < months; i++) {
+      const to = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - i + 1, 1));
+      const from = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - i, 1));
+      ranges.push(`after:${from.toISOString().slice(0, 10)} before:${to.toISOString().slice(0, 10)}`);
+    }
+  } else ranges.push(`when:${gcfg.days || 7}d`);
+  for (const q of gcfg.queries?.length ? gcfg.queries : [artist.name]) {
+    for (const range of ranges) {
+      try {
+        const list = await searchGoogleNews(q, range);
+        let added = 0;
+        for (const n of list) {
+          if (!isAbout(n.title, names)) continue; // 제목에 가수 이름이 있는 기사만
+          const k = titleKey(n.title);
+          if (newsStore.has(n.id) || seenTitle.has(k)) continue; // 같은 제목(통신사 기사 재게재)은 한 건만
+          seenTitle.add(k); newsStore.set(n.id, n); added++;
+        }
+        fetched += list.length;
+        console.log(`📰 구글 뉴스 "${q}" ${range}: ${list.length}건 확인, 새로 ${added}건`);
+      } catch (e) { warn(`구글 뉴스 "${q}" ${range}: ${e.message}`); }
+      if (ranges.length > 1) await new Promise((r) => setTimeout(r, 1500)); // 연속 요청 간격
+    }
+  }
+}
+const news = [...newsStore.values()].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, gcfg.keep || 500);
 writeJSON('news', { demo: false, updatedAt: now, items: news });
 
 /* ── 5) 메타 ── */
@@ -201,7 +235,7 @@ writeJSON('meta', {
   demo: false,
   updatedAt: now,
   counts: { videos: videos.length, news: news.length },
-  sources: { youtube: YT_KEY ? 'rss+api' : 'rss', naver: Boolean(N_ID && N_SECRET) },
+  sources: { youtube: YT_KEY ? 'rss+api' : 'rss', news: gcfg.google === false ? 'none' : 'google', naver: Boolean(N_ID && N_SECRET) },
 });
 
 console.log(`\n완료: 영상 ${videos.length}개 · 뉴스 ${news.length}건` + (errors ? ` · 경고 ${errors}건` : ''));

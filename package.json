@@ -15,6 +15,7 @@
     "config": "node tools/apply-config.mjs",
     "clear-demo": "node tools/clear-demo.mjs",
     "backfill:deep": "node collector/collect.mjs --backfill --deep",
-    "deploy": "node tools/deploy.mjs"
+    "deploy": "node tools/deploy.mjs",
+    "news": "node collector/collect.mjs --news-only --backfill"
   }
 }
