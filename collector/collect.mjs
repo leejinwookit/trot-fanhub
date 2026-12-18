@@ -60,12 +60,18 @@ for (const ch of artist.youtube?.channels || []) {
   const label = ch.label || ch.id;
   const deep = Boolean(flags.deep); // --deep: 기간 구간 검색만 (이미 한 검색을 되풀이하지 않아 할당량 절약)
   if (deep && (ch.official || !(ch.windows || []).length)) continue;
-  const useApi = YT_KEY && flags.backfill && ch.official;
-  // 1) 영상 목록: 공식 채널은 백필 때 API 로 전체, 그 외에는 RSS(최신 15개)
+  const full = YT_KEY && flags.backfill && ch.official;
+  // 1) 영상 목록: 백필 때 공식 채널은 API 로 전체. 평소에는 키가 있으면 API 로 최신 업로드(기본 100개),
+  //    키가 없거나 API 가 실패하면 RSS(최신 15개)로 대신한다. RSS 는 503 이 잦고 15개뿐이라 키가 있을 땐 API 가 더 믿을 만하다.
   if (!deep) try {
-    const list = useApi ? await apiUploads(ch.id, YT_KEY, 10) : await fetchChannelRSS(ch.id);
-    const added = ingest(list, { official: ch.official, source: useApi ? 'api' : 'rss' });
-    console.log(`▶ ${label}: ${list.length}개 확인, 새로 ${added}개 (${useApi ? 'API 전체' : 'RSS'})`);
+    let list, mode;
+    if (full) { list = await apiUploads(ch.id, YT_KEY, 10); mode = 'API 전체'; }
+    else if (YT_KEY) {
+      try { list = await apiUploads(ch.id, YT_KEY, artist.youtube?.recentPages || 2); mode = 'API 최신'; }
+      catch (e) { console.log(`   ℹ️  ${label}: API 실패(${e.message}) → RSS 로 대신`); list = await fetchChannelRSS(ch.id); mode = 'RSS'; }
+    } else { list = await fetchChannelRSS(ch.id); mode = 'RSS'; }
+    const added = ingest(list, { official: ch.official, source: mode === 'RSS' ? 'rss' : 'api' });
+    console.log(`▶ ${label}: ${list.length}개 확인, 새로 ${added}개 (${mode})`);
   } catch (e) { warn(`${label}: ${e.message}`); }
   // 2) 방송사 등 공식 아닌 채널: 백필 때 채널 안에서 가수 이름으로 검색해 RSS 15개 창 밖의 과거 영상도 수집.
   //    RSS 가 일시적으로 503 이어도 이 단계는 독립적으로 실행된다.
