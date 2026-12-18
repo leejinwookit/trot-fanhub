@@ -3,7 +3,7 @@
 //         npm run backfill           (YOUTUBE_API_KEY 가 있으면 공식 채널 전체 업로드를 가져옴 — 처음 한 번)
 // 환경변수(모두 선택): YOUTUBE_API_KEY, NAVER_CLIENT_ID, NAVER_CLIENT_SECRET
 import { readJSON, writeJSON, items, parseArgs, getSecret, norm } from './lib.mjs';
-import { classifyType, detectProgram, looksLikeAppearance, matchSong, isAbout } from './classify.mjs';
+import { classifyType, detectProgram, looksLikeAppearance, matchSong, isAbout, extractSongTitle } from './classify.mjs';
 import { fetchChannelRSS, apiUploads, apiSearch, apiSearchInChannel } from './youtube.mjs';
 import { searchNews } from './naver.mjs';
 import { searchGoogleNews } from './gnews.mjs';
@@ -21,7 +21,8 @@ const names = [artist.name, ...(artist.aliases || [])].filter(Boolean);
 const YT_KEY = getSecret('YOUTUBE_API_KEY');
 const N_ID = getSecret('NAVER_CLIENT_ID');
 const N_SECRET = getSecret('NAVER_CLIENT_SECRET');
-const songs = items(readJSON('songs'));
+const songsFile = readJSON('songs', { items: [] });
+const songs = items(songsFile);
 const programs = artist.programs || [];
 const now = new Date().toISOString();
 
@@ -149,6 +150,26 @@ function keepExternal(r) {
   return false;
 }
 
+/* ── 3.5) 새 노래 자동 등록: 최근 올라온 공식 채널 MV·음원 영상 제목에서 곡명을 찾아 songs.json 에 추가 ── */
+// 오래된 영상(백필)에서 엉뚱한 곡이 생기지 않도록 최근 autoDays 일 이내만 본다. 끄려면 artist.json 의 songs.autoDays 를 0 으로.
+const autoDays = artist.songs?.autoDays ?? 120;
+if (autoDays > 0) {
+  const since = Date.now() - autoDays * 864e5;
+  const known = (t) => Boolean(matchSong(t, songs)) || songs.some((x) => [x.title, ...(x.aliases || [])].some((k) => norm(k) === norm(t)));
+  const recent = [...all.values()].filter((v) => v.official && new Date(v.published).getTime() >= since).sort((a, b) => new Date(a.published) - new Date(b.published));
+  let added = 0;
+  for (const v of recent) {
+    if (!['mv', 'audio'].includes(v.override?.type ?? classifyType(v.title))) continue;
+    const t = extractSongTitle(v.title, names);
+    if (!t || known(t)) continue;
+    const nextNo = Math.max(0, ...songs.map((x) => Number(String(x.id).replace(/\D/g, '')) || 0)) + 1;
+    const song = { id: 's' + nextNo, title: t, aliases: [], release: String(v.published).slice(0, 10), note: '새 노래' };
+    songs.push(song); added++;
+    console.log(`🎵 새 노래 자동 등록: ${t} (${song.release}) ← ${v.title.slice(0, 50)}`);
+  }
+  if (added) writeJSON('songs', { ...songsFile, demo: false, items: songs });
+}
+
 const videos = [...all.values()]
   .map((v) => {
     const o = v.override || {};
@@ -161,7 +182,7 @@ const videos = [...all.values()]
       type: o.type ?? classifyType(v.title),
       songId: 'songId' in o ? o.songId : matchSong(v.title, songs),
       program: program || null,
-      appearance: Boolean(program) || looksLikeAppearance(v.title),
+      appearance: Boolean(program) || looksLikeAppearance(v.title) || (!v.official && allowPrefixes.some((p) => norm(v.channel).startsWith(p))),
       official: Boolean(v.official),
     };
   })
