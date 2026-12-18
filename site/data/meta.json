@@ -1,12 +1,12 @@
 {
   "demo": false,
-  "updatedAt": "2026-12-18T09:11:02.970Z",
+  "updatedAt": "2026-12-18T09:11:25.534Z",
   "counts": {
     "videos": 1238,
     "news": 500
   },
   "sources": {
-    "youtube": "rss",
+    "youtube": "rss+api",
     "news": "google",
     "naver": false
   }
