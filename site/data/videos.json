@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "updatedAt": "2026-12-18T09:11:25.534Z",
+  "updatedAt": "2026-12-18T09:14:20.074Z",
   "items": [
     {
       "id": "NTzD0O7MbHQ",
@@ -6685,7 +6685,7 @@
       "channel": "박서진",
       "published": "2025-10-19T12:35:00Z",
       "type": "mv",
-      "songId": null,
+      "songId": "s28",
       "program": null,
       "appearance": false,
       "official": true
