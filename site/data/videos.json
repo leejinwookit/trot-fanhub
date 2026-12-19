@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "updatedAt": "2026-12-19T09:38:53.087Z",
+  "updatedAt": "2026-12-19T15:12:28.558Z",
   "items": [
     {
       "id": "NTzD0O7MbHQ",
@@ -330,6 +330,17 @@
       "songId": null,
       "program": "전국노래자랑",
       "appearance": true,
+      "official": false
+    },
+    {
+      "id": "VcS9ug_ZvGA",
+      "title": "#박서진 #장구의신 #지나야 #현장 #스마트폰직캠 #대한불교조계종 #제3교구 #제3회 #하늘내린센터 #대공연장 #인제 #연합합창단 #정기음악회",
+      "channel": "민예성tv 숏촬영감독",
+      "published": "2026-12-10T08:19:12Z",
+      "type": "fancam",
+      "songId": "s12",
+      "program": null,
+      "appearance": false,
       "official": false
     },
     {
