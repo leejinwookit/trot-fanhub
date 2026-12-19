@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "updatedAt": "2026-12-19T15:12:28.558Z",
+  "updatedAt": "2026-12-19T19:17:36.853Z",
   "items": [
     {
       "id": "NTzD0O7MbHQ",
@@ -373,6 +373,17 @@
       "type": "other",
       "songId": null,
       "program": "살림하는 남자들",
+      "appearance": true,
+      "official": false
+    },
+    {
+      "id": "GRivMYi6HLo",
+      "title": "박서진·미스김 - 너나 좋아해 나너 좋아해｜2026 KBS 전국노래자랑 연말결선 흥 폭발 듀엣 직캠",
+      "channel": "일산언니",
+      "published": "2026-12-07T13:00:08Z",
+      "type": "fancam",
+      "songId": null,
+      "program": "전국노래자랑",
       "appearance": true,
       "official": false
     },
