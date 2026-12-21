@@ -1,7 +1,40 @@
 {
   "demo": false,
-  "updatedAt": "2026-12-21T11:12:21.607Z",
+  "updatedAt": "2026-12-21T21:18:32.386Z",
   "items": [
+    {
+      "id": "b5iLOTVBZzc",
+      "title": "박서진 - 때문에｜박서진의희망꽃이핍니다 2회",
+      "channel": "MBN MUSIC",
+      "published": "2026-12-21T15:01:31Z",
+      "type": "other",
+      "songId": "s5",
+      "program": "박서진의 희망꽃이핍니다",
+      "appearance": true,
+      "official": false
+    },
+    {
+      "id": "aKf7p_MTFAE",
+      "title": "박서진 - 내 꿈을 향해서｜박서진의희망꽃이핍니다 2회",
+      "channel": "MBN MUSIC",
+      "published": "2026-12-21T15:00:06Z",
+      "type": "other",
+      "songId": "s1",
+      "program": "박서진의 희망꽃이핍니다",
+      "appearance": true,
+      "official": false
+    },
+    {
+      "id": "yET_MGeyvX0",
+      "title": "\"아버지 얘기만 나와도 우는 정훈이..\" 야구 선수가 꿈인 정훈이를 찾아간 박서진｜#바로보는희망꽃이핍니다",
+      "channel": "MBN Entertainment",
+      "published": "2026-12-21T14:30:02Z",
+      "type": "other",
+      "songId": "s5",
+      "program": null,
+      "appearance": true,
+      "official": false
+    },
     {
       "id": "QrUV739ZxMs",
       "title": "[#살림남 예고] 서진이 너무 좋은 트로트 신동 양지호ㅣ'산타 현호'의 크리스마스 선물 | KBS 270102 방송",
