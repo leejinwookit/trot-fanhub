@@ -1,7 +1,23 @@
 {
   "demo": false,
-  "updatedAt": "2026-12-22T10:47:29.240Z",
+  "updatedAt": "2026-12-22T19:38:28.564Z",
   "items": [
+    {
+      "id": "CBMiY0FVX3lxTFBuQnAwWHVZUnhXemc2YlZvZU1kLTl6Ymw2WFN1UjgtbkcxXzllcUJaUTkzNUN4LXRwTkpIYUJ1MXNMaWExTlAwWWp3N1VQWjMwbHo3MnQ2eTcyOGk3Q3RnZVJ5Yw",
+      "title": "“신문지로 마이크 만들어 노래했다” 박서진, 야구 꿈나무에 전한 진심 (‘희망꽃’)",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBuQnAwWHVZUnhXemc2YlZvZU1kLTl6Ymw2WFN1UjgtbkcxXzllcUJaUTkzNUN4LXRwTkpIYUJ1MXNMaWExTlAwWWp3N1VQWjMwbHo3MnQ2eTcyOGk3Q3RnZVJ5Yw?oc=5",
+      "source": "MHN스포츠",
+      "date": "2026-12-22T12:43:52.000Z"
+    },
+    {
+      "id": "CBMiZEFVX3lxTFAwV2NtekpEOFB5NTlPY0dRX1ZRSUN3MXRnb242VUtxNjlQcjYzTkFoTjZtMHZRcUFTZWNSNEFqakZ5NHB5MmN0Tk43TnBwNUFTYUJIZkcxSUM4cEdGWElxRnhJV0M",
+      "title": "‘박서진 온기나눔’, 22일 사천시에 고향사랑기부금 100만 원 추가 기탁",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAwV2NtekpEOFB5NTlPY0dRX1ZRSUN3MXRnb242VUtxNjlQcjYzTkFoTjZtMHZRcUFTZWNSNEFqakZ5NHB5MmN0Tk43TnBwNUFTYUJIZkcxSUM4cEdGWElxRnhJV0M?oc=5",
+      "source": "KNS뉴스통신",
+      "date": "2026-12-22T12:17:09.000Z"
+    },
     {
       "id": "CBMiUEFVX3lxTE0taHZ4YklPaVdBVEZiWjlaY2s1NlRvQ0FXMmZ3eUVYREd2YjVCR0x4ZF9UMjJOa1gyNmQ4N1pXOVY0YXZoY3djbzBHNUxza19a",
       "title": "‘박서진 온기나눔’, 사천시에 고향사랑기부금 100만 원 추가 기탁",
@@ -3984,22 +4000,6 @@
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB4VTFCVDNmbEp1WDdoQXhCcEREUFNDOG9HMWlrRG90QVcwNFFqVzZjUWhwbUZOOTRqUkNvZVVMQ3FFQmhfZkJIYzV5dkhubFVXaGtaVE1MUnV6dXZtczNYRXdGLXRFRFU1c1E?oc=5",
       "source": "경남도민일보",
-      "date": "2026-08-20T07:00:00.000Z"
-    },
-    {
-      "id": "CBMiWkFVX3lxTE9sNHhzVDQtTlBqYmtndTRnWXduY1JtdGdHcm1hOFIycWRhM01hMEhXa2p5VWg2MWhyUnc1dzVvZWEwWDd0dlVjaXYzSFdPTUxubjVTc0ZoODVDZw",
-      "title": "박서진 \"고향과 가까운 곳인데\"…수해 이웃 위해 1000만원 기부",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9sNHhzVDQtTlBqYmtndTRnWXduY1JtdGdHcm1hOFIycWRhM01hMEhXa2p5VWg2MWhyUnc1dzVvZWEwWDd0dlVjaXYzSFdPTUxubjVTc0ZoODVDZw?oc=5",
-      "source": "한국경제",
-      "date": "2026-08-20T07:00:00.000Z"
-    },
-    {
-      "id": "CBMiWEFVX3lxTE1YR05PazBYWGdPN0xqSlFoWld5Vy0zeFJUR2xQUkRma0FkQ245OGkzMHdTWk1rdHlGbUY1RmYtdlpkdVFEdU9tUFFEUTRKVW40MU0zcmZkVmw",
-      "title": "박서진, 거제 집중호우 피해 이웃 돕기 성금 1천만원 기부 - 스타투데이",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1YR05PazBYWGdPN0xqSlFoWld5Vy0zeFJUR2xQUkRma0FkQ245OGkzMHdTWk1rdHlGbUY1RmYtdlpkdVFEdU9tUFFEUTRKVW40MU0zcmZkVmw?oc=5",
-      "source": "매일경제",
       "date": "2026-08-20T07:00:00.000Z"
     }
   ]
