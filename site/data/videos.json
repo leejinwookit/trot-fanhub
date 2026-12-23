@@ -1,7 +1,18 @@
 {
   "demo": false,
-  "updatedAt": "2026-12-23T01:45:03.685Z",
+  "updatedAt": "2026-12-23T10:54:52.023Z",
   "items": [
+    {
+      "id": "5s5-PRHtygY",
+      "title": "[풀영상] 박서진 제29회 보령머드축제 시민문화한마당 [4k직캠] #박서진",
+      "channel": "무대한바퀴",
+      "published": "2026-12-23T09:00:30Z",
+      "type": "fancam",
+      "songId": null,
+      "program": null,
+      "appearance": false,
+      "official": false
+    },
     {
       "id": "4yhO4UWsg4s",
       "title": "아빠 생각에 눈물부터 앞서는 정훈이 #박서진의희망꽃이핍니다",
@@ -274,6 +285,17 @@
       "type": "fancam",
       "songId": null,
       "program": "현역가왕",
+      "appearance": true,
+      "official": false
+    },
+    {
+      "id": "BD4gFOXp-yM",
+      "title": "🔥스리랑카를 뒤흔든 박서진의 ＜강원도 아리랑＞🔥 [살림하는 남자들/House Husband 2] | KBS 261219 방송",
+      "channel": "KBS Entertain",
+      "published": "2026-12-19T14:12:46Z",
+      "type": "other",
+      "songId": null,
+      "program": "살림하는 남자들",
       "appearance": true,
       "official": false
     },
