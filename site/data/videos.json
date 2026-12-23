@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "updatedAt": "2026-12-23T10:54:52.023Z",
+  "updatedAt": "2026-12-23T19:17:44.446Z",
   "items": [
     {
       "id": "5s5-PRHtygY",
@@ -773,6 +773,17 @@
       "official": false
     },
     {
+      "id": "hEb0M-_CEqs",
+      "title": "KBS 전국노래자랑 연말결선 261206  미스김🩵💛박서진 #미스김 #박서진 #전국노래자랑 #연말결선 #듀엣 #남희석 #직캠",
+      "channel": "트롯홀릭",
+      "published": "2026-12-06T14:54:05Z",
+      "type": "fancam",
+      "songId": null,
+      "program": "전국노래자랑",
+      "appearance": true,
+      "official": false
+    },
+    {
       "id": "30Gys9KiHGg",
       "title": "박서진 - 흥타령 [열린 음악회/Open Concert] | KBS 261206 방송",
       "channel": "KBS 레전드 케이팝",
@@ -802,6 +813,17 @@
       "type": "other",
       "songId": "s2",
       "program": "열린음악회",
+      "appearance": true,
+      "official": false
+    },
+    {
+      "id": "h8__LQjTOx0",
+      "title": "박서진 - 황홀한 고백｜2026 KBS 전국노래자랑 연말결선 현장 직캠",
+      "channel": "일산언니",
+      "published": "2026-12-06T08:51:46Z",
+      "type": "fancam",
+      "songId": null,
+      "program": "전국노래자랑",
       "appearance": true,
       "official": false
     },
@@ -858,6 +880,28 @@
       "songId": null,
       "program": "살림하는 남자들",
       "appearance": true,
+      "official": false
+    },
+    {
+      "id": "xDqrUKWHKZQ",
+      "title": "[직캠] 영종구 편 전국노래자랑 시상식 #남희석 #박서진 #박현빈 #유민#지원이 #김다나 ",
+      "channel": "K-트롯",
+      "published": "2026-12-06T02:01:37Z",
+      "type": "fancam",
+      "songId": null,
+      "program": "전국노래자랑",
+      "appearance": true,
+      "official": false
+    },
+    {
+      "id": "Sxf-lpAcPrI",
+      "title": "박서진 직캠 풀영상🌟우리동네 가수왕 왕중왕전 축하무대",
+      "channel": "단무지트롯",
+      "published": "2026-12-05T15:04:51Z",
+      "type": "fancam",
+      "songId": null,
+      "program": null,
+      "appearance": false,
       "official": false
     },
     {
