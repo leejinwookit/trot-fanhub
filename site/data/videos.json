@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "updatedAt": "2026-12-24T01:54:31.360Z",
+  "updatedAt": "2026-12-24T10:55:42.467Z",
   "items": [
     {
       "id": "5s5-PRHtygY",
@@ -891,17 +891,6 @@
       "songId": null,
       "program": "전국노래자랑",
       "appearance": true,
-      "official": false
-    },
-    {
-      "id": "Sxf-lpAcPrI",
-      "title": "박서진 직캠 풀영상🌟우리동네 가수왕 왕중왕전 축하무대",
-      "channel": "단무지트롯",
-      "published": "2026-12-05T15:04:51Z",
-      "type": "fancam",
-      "songId": null,
-      "program": null,
-      "appearance": false,
       "official": false
     },
     {
