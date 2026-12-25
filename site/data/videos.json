@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "updatedAt": "2026-12-25T01:49:25.502Z",
+  "updatedAt": "2026-12-25T11:05:53.002Z",
   "items": [
     {
       "id": "5s5-PRHtygY",
@@ -925,6 +925,17 @@
       "program": null,
       "appearance": false,
       "official": true
+    },
+    {
+      "id": "mp7B3PsPVF8",
+      "title": "[4K 직캠 풀버전] 박서진 ' 나팔꽃 인생 + 지나야 + 대지의 항구 + 18세 순이 + 청춘을 돌려다오 + 호랑나비 + 세월이길 장사있나 ' 261107 by 인담",
+      "channel": "인담",
+      "published": "2026-12-02T10:21:08Z",
+      "type": "fancam",
+      "songId": "s2",
+      "program": null,
+      "appearance": false,
+      "official": false
     },
     {
       "id": "8LSZb9KRURc",
