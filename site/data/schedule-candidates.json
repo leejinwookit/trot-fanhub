@@ -1,17 +1,7 @@
 {
   "demo": false,
-  "updatedAt": "2026-12-25T11:05:53.002Z",
+  "updatedAt": "2026-12-25T19:00:43.055Z",
   "items": [
-    {
-      "id": "c-2026-12-25",
-      "date": "2026-12-25",
-      "category": "콘서트",
-      "title": "박서진, 오는 12월 25일 전국투어 시작, 6개 도시 순회",
-      "source": "톱스타뉴스",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1uVVRHV2tyX0c1R2wxNE5NS1FoRUg5ZEJYQjk3MERVeFRNR1dKZWtDLXZKbGxIOFVSdUF2ektHZDE5Y1VEX0FNUXY1OWNaU054YWpURXBHNDZGQTNVODNjTlk1MElMQUs4bzZSTDEycFljZw?oc=5",
-      "newsDate": "2026-11-05T08:00:00.000Z",
-      "count": 2
-    },
     {
       "id": "c-2027-01-09",
       "date": "2027-01-09",
