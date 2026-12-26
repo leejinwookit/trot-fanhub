@@ -1,7 +1,18 @@
 {
   "demo": false,
-  "updatedAt": "2026-12-26T10:37:34.465Z",
+  "updatedAt": "2026-12-26T17:50:52.188Z",
   "items": [
+    {
+      "id": "chKnVuz7fac",
+      "title": "261226 KBS연예대상_단독직캠#안성훈#손태진#신승태#박서진#성리#무조건",
+      "channel": "엔젤송",
+      "published": "2026-12-26T17:25:31Z",
+      "type": "fancam",
+      "songId": null,
+      "program": null,
+      "appearance": false,
+      "official": false
+    },
     {
       "id": "5s5-PRHtygY",
       "title": "[풀영상] 박서진 제29회 보령머드축제 시민문화한마당 [4k직캠] #박서진",
