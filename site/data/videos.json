@@ -1,7 +1,29 @@
 {
   "demo": false,
-  "updatedAt": "2026-12-26T22:25:38.775Z",
+  "updatedAt": "2026-12-27T06:34:45.381Z",
   "items": [
+    {
+      "id": "277i6fAsFo8",
+      "title": "박서진 4K 현장 직캠 \"꽃이 꽃을 주네요!\" 비싼 꽃 대신 길에서 뽑아오라는 레전드 팬사랑 #박서진 #트로트 #쇼츠",
+      "channel": "골목실록",
+      "published": "2026-12-27T03:30:03Z",
+      "type": "fancam",
+      "songId": null,
+      "program": null,
+      "appearance": false,
+      "official": false
+    },
+    {
+      "id": "JMSRu-82ygY",
+      "title": "박서진X성리X신승태X안성훈X손태진 🕺🪩 뜨겁다 못해 불타는 연예대상 축하 무대 #2026KBS연예대상 ㅣ KBS 261226 방송",
+      "channel": "KBS 한국방송",
+      "published": "2026-12-27T01:30:36Z",
+      "type": "live",
+      "songId": null,
+      "program": null,
+      "appearance": true,
+      "official": false
+    },
     {
       "id": "chKnVuz7fac",
       "title": "261226 KBS연예대상_단독직캠#안성훈#손태진#신승태#박서진#성리#무조건",
