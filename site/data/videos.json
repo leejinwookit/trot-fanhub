@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "updatedAt": "2026-12-31T07:22:01.090Z",
+  "updatedAt": "2026-12-31T17:30:25.658Z",
   "items": [
     {
       "id": "zVf0-xHVd_E",
@@ -99,17 +99,6 @@
       "songId": null,
       "program": null,
       "appearance": true,
-      "official": false
-    },
-    {
-      "id": "chKnVuz7fac",
-      "title": "261226 KBS연예대상_현장직캠#안성훈#손태진#신승태#박서진#성리#무조건",
-      "channel": "엔젤송",
-      "published": "2026-12-26T17:25:31Z",
-      "type": "fancam",
-      "songId": null,
-      "program": null,
-      "appearance": false,
       "official": false
     },
     {
